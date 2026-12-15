@@ -5,111 +5,109 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f8f6f0">
 <title>Psalms of the Day</title>
-
 <style>
-body {
-  margin: 0;
-  background: #f8f6f0;
-  color: #30352e;
-  font-family: Georgia, serif;
-}
-main {
-  max-width: 600px;
-  margin: auto;
-  padding: 35px 20px;
-}
-h1 {
-  font-size: 34px;
-  font-weight: normal;
-}
-.subtitle {
-  color: #85765c;
-  font: 12px Arial;
-  letter-spacing: 2px;
-}
-.controls {
-  margin: 20px 0;
-  font: 14px Arial;
-}
-input, select {
-  padding: 9px;
-  margin: 0 10px;
-  border: 1px solid #c8c0b2;
-  border-radius: 6px;
-  background: white;
-  color: #30352e;
-  font-size: 14px;
-}
-input {
-  width: 55px;
-}
-select {
-  min-width: 100px;
-}
-button {
-  padding: 9px 15px;
-  cursor: pointer;
-  border: 1px solid #c8c0b2;
-  border-radius: 6px;
-  background: white;
-}
-.card {
-  display: block;
-  padding: 20px;
-  margin: 12px 0;
-  background: white;
-  border: 1px solid #ded8ca;
-  border-radius: 12px;
-  text-decoration: none;
-  color: inherit;
-}
-.card:hover {
-  border-color: #99866b;
-  background: #fffdf7;
-}
-.number {
-  font-size: 21px;
-  font-weight: bold;
-}
-.summary {
-  margin: 10px 0;
-  line-height: 1.5;
-}
-.read {
-  color: #88704b;
-  font: bold 12px Arial;
-}
-.note {
-  margin-top: 30px;
-  padding: 15px;
-  border-left: 3px solid #a28b62;
-  font-style: italic;
-  line-height: 1.6;
-}
-.small {
-  font: 12px Arial;
-  color: #777;
-  line-height: 1.5;
-}
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #f8f6f0;
+    color: #30352e;
+    font-family: Georgia, serif;
+  }
+  main {
+    max-width: 640px;
+    margin: auto;
+    padding: 35px 20px 55px;
+  }
+  h1 { font-size: 34px; font-weight: normal; margin: 12px 0 25px; }
+  .subtitle {
+    color: #85765c;
+    font: 12px Arial, sans-serif;
+    letter-spacing: 2px;
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0;
+    font: 14px Arial, sans-serif;
+  }
+  input, select, button {
+    padding: 9px 12px;
+    border: 1px solid #c8c0b2;
+    border-radius: 6px;
+    background: white;
+    color: #30352e;
+    font: 14px Arial, sans-serif;
+  }
+  input { width: 65px; }
+  select { min-width: 100px; }
+  button { cursor: pointer; }
+  .card {
+    display: block;
+    padding: 20px;
+    margin: 12px 0;
+    background: white;
+    border: 1px solid #ded8ca;
+    border-radius: 12px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color .15s, background .15s;
+  }
+  .card:hover, .card:focus-visible {
+    border-color: #99866b;
+    background: #fffdf7;
+  }
+  .number { font-size: 21px; font-weight: bold; }
+  .summary { margin: 10px 0 14px; line-height: 1.55; font-size: 16px; }
+  .read { color: #88704b; font: bold 12px Arial, sans-serif; }
+  .note {
+    margin-top: 30px;
+    padding: 15px;
+    border-left: 3px solid #a28b62;
+    font-style: italic;
+    line-height: 1.6;
+  }
+  .small {
+    font: 13px Arial, sans-serif;
+    color: #777;
+    line-height: 1.6;
+  }
+  footer {
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid #ded8ca;
+  }
+  footer a { color: #79613c; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #242821; color: #f0eadf; }
+    .card, input, select, button {
+      background: #343a30;
+      color: #f0eadf;
+      border-color: #606a5b;
+    }
+    .card:hover, .card:focus-visible { background: #40483a; }
+    .small { color: #bbb7ad; }
+    .read, footer a { color: #d8bc89; }
+    footer { border-color: #606a5b; }
+  }
 </style>
 </head>
-
 <body>
 <main>
 
 <div class="subtitle">A DAILY PRAYER COMPANION</div>
-
 <h1>Psalms of the Day</h1>
 
 <div class="controls">
-  Day of month:
+  <label for="day">Day of month:</label>
   <input id="day" type="number" min="1" max="31">
-  <button onclick="today()">Today</button>
+  <button id="todayButton">Today</button>
 </div>
 
 <div class="controls">
-  Bible version:
-  <select id="version" onchange="changeVersion()">
+  <label for="version">Bible version:</label>
+  <select id="version">
     <option value="59">ESV</option>
     <option value="1">KJV</option>
     <option value="114">NKJV</option>
@@ -118,207 +116,212 @@ button {
 </div>
 
 <p id="intro" class="small"></p>
-
 <div id="cards"></div>
 
 <div class="note">
-Read slowly, line by line, and talk to God about whatever
-comes to mind. Let the Psalm begin a genuine conversation
-with God.
+  Read slowly, line by line, and talk to God about whatever comes to mind.
+  Let the words of the Psalm guide a genuine conversation with God.
+  You don't need to force a connection to every verse.
 </div>
 
-<p class="small">
-Inspired by Donald S. Whitney's <i>Praying the Bible</i>.
-Summaries are thematic prompts, not substitutes for Scripture.
-</p>
+<footer>
+  <p class="small">
+    Inspired by Donald S. Whitney's <i>Praying the Bible</i>.
+    The Psalms of the Day method offers five Psalms each day.
+    Scan them, choose one that resonates, and pray through it.
+  </p>
+  <p class="small">
+    <a href="https://www.thegospelcoalition.org/themelios/review/praying-the-bible-by-donald-whitney/"
+       target="_blank" rel="noopener noreferrer">
+      Learn more: Praying the Bible — The Gospel Coalition ↗
+    </a>
+  </p>
+</footer>
 
 </main>
 
 <script>
-
 const summaries = [
-"Two ways to live: delighting in God's instruction",
-"God's appointed King reigns",
-"Trusting God when surrounded",
-"An evening prayer for peace",
-"Morning guidance and protection",
-"Mercy amid suffering",
-"Seeking justice against accusations",
-"God's majesty in creation",
-"Thanksgiving for God's justice",
-"When God seems distant",
-"Refuge when foundations shake",
-"Truth amid deceit",
-"How long, Lord? From anguish to trust",
-"A cry for rescue from evil",
-"Integrity before God",
-"God as our lasting portion",
-"A prayer for vindication",
-"Praise for powerful deliverance",
-"God revealed in creation and Scripture",
-"Prayer for help and victory",
-"Thanksgiving for the king",
-"Suffering turns to praise",
-"The Lord is my shepherd",
-"The King of glory",
-"Guidance, forgiveness, protection",
-"Integrity and vindication",
-"Courage in God's presence",
-"A cry for help and thanksgiving",
-"God's majestic voice",
-"Healing and restored joy",
-"Refuge in distress",
-"Joy of confessed sin",
-"Praise for steadfast love",
-"Taste and see God's goodness",
-"Defend me against injustice",
-"God's faithful love versus wickedness",
-"Trust and wait for the Lord",
-"Mercy under guilt and suffering",
-"Life is brief; hope in God",
-"Waiting for rescue",
-"Care for the weak",
-"A soul thirsting for God",
-"Restore light, truth, and joy",
-"Lament after defeat",
-"A royal wedding song",
-"God our refuge and strength",
-"God reigns over the earth",
-"God's presence with his people",
-"The limits of wealth",
-"True worship and gratitude",
-"Repentance and a clean heart",
-"Love outlasts deceit",
-"Human corruption and salvation",
-"Help when betrayed",
-"Casting burdens on God",
-"Trusting God when afraid",
-"Shelter under God's wings",
-"Justice against corrupt rulers",
-"God our fortress",
-"Restoration after defeat",
-"Lead me to the higher rock",
-"Rest in God alone",
-"Thirsting for God",
-"Protection from slander",
-"Praise for God's provision",
-"Remembering answered prayers",
-"Blessing for all nations",
-"Power and care for the vulnerable",
-"An overwhelmed soul seeks rescue",
-"An urgent cry for help",
-"Trust through old age",
-"A just and compassionate king",
-"Envy of the wicked resolved",
-"Lament over devastation",
-"God judges justly",
-"God's awesome judgment",
-"Remembering wonders in distress",
-"Lessons from Israel's history",
-"Lament over destruction",
-"Restore us, O God",
-"Listen and return to God",
-"God confronts unjust rulers",
-"Protection against enemies",
-"Longing for God's dwelling",
-"Revival and peace",
-"Mercy and an undivided heart",
-"Zion and the nations",
-"An honest, dark lament",
-"Covenant promises amid defeat",
-"Teach us to number our days",
-"Shelter of the Most High",
-"Thanks for steadfast love",
-"The Lord reigns in majesty",
-"Justice amid oppression",
-"Come worship; listen to God",
-"Sing a new song",
-"Rejoice in God's reign",
-"Celebrate God's salvation",
-"The Lord is holy",
-"Serve the Lord with gladness",
-"Integrity in leadership and home",
-"A sufferer's prayer to eternal God",
-"Bless the Lord for mercy",
-"Praise for the Creator",
-"Remember God's covenant faithfulness",
-"Confession and mercy",
-"Give thanks for God's rescue",
-"Confident praise and help",
-"Justice amid cruel accusations",
-"The appointed king and priest",
-"God's wonderful works",
-"Blessings of fearing God",
-"God lifts the lowly",
-"The God of the Exodus",
-"Glory to God, not idols",
-"Gratitude for answered prayer",
-"All nations praise God",
-"Steadfast love and deliverance",
-"Delight in God's Word",
-"Peace amid hostility",
-"Help from the Maker of heaven",
-"Pray for Jerusalem's peace",
-"Looking to God for mercy",
-"Saved from danger",
-"Security in the Lord",
-"Tears and joyful harvest",
-"Unless the Lord builds",
-"Blessing in family and work",
-"Perseverance through oppression",
-"Waiting for redemption",
-"A humble soul at rest",
-"God's promise to David",
-"The beauty of unity",
-"Bless the Lord",
-"Praise the Lord's greatness",
-"His love endures forever",
-"Grief in exile",
-"Thanks for God's answer",
-"Fully known by God",
-"Rescue from violence",
-"Guard my mouth",
-"A cry when alone",
-"Mercy, guidance, deliverance",
-"God my strength and refuge",
-"God's greatness and compassion",
-"Trust God, not human power",
-"He heals the brokenhearted",
-"All creation praise",
-"Joyful praise among God's people",
-"Let everything praise the Lord"
+  "Psalm 1 contrasts two ways of life: delighting in God's instruction or following the counsel of the wicked. It invites you to consider what is shaping your thoughts, habits, and direction.",
+  "Psalm 2 describes the nations resisting God's appointed King, yet God's purposes remain secure. It calls us to respond with reverence and take refuge in him.",
+  "Psalm 3 is David's prayer when surrounded by enemies and opposition. He finds courage to rest because the Lord sustains and protects him.",
+  "Psalm 4 is an evening prayer amid distress and uncertainty. David calls for trust in God and finds peace that circumstances cannot provide.",
+  "Psalm 5 is a morning prayer for guidance and protection. David brings his concerns to God and asks to be led in righteousness.",
+  "Psalm 6 is a deeply personal plea for mercy amid suffering and sorrow. The psalmist brings his weakness and tears to God, trusting that his prayer is heard.",
+  "Psalm 7 asks God for justice in the face of accusations and persecution. David appeals to God's righteousness rather than taking vengeance into his own hands.",
+  "Psalm 8 marvels at God's majesty displayed in creation. It also reflects on the remarkable dignity and responsibility God has given humanity.",
+  "Psalm 9 praises God for his righteous judgments and care for the oppressed. It encourages remembering his faithfulness and trusting his justice.",
+  "Psalm 10 wrestles with the apparent success of wicked people and God's seeming distance. It becomes a plea for God to defend the vulnerable and confront injustice.",
+  "Psalm 11 declares confidence in God when everything seems unstable. Even when the foundations of society are shaken, the Lord remains sovereign and righteous.",
+  "Psalm 12 laments a world filled with deception and unfaithfulness. It contrasts unreliable human words with the purity and trustworthiness of God's promises.",
+  "Psalm 13 begins with the anguished question, 'How long, O Lord?' David moves from distress and unanswered questions toward trust in God's steadfast love.",
+  "Psalm 14 describes widespread human corruption and the folly of rejecting God. It expresses longing for the salvation and restoration God alone can bring.",
+  "Psalm 15 asks who may dwell in God's presence. It describes a life marked by integrity, truthful speech, justice, and faithfulness.",
+  "Psalm 16 celebrates the security and joy of belonging to God. David recognizes the Lord as his greatest treasure and source of lasting hope.",
+  "Psalm 17 is a prayer for vindication and protection against hostile enemies. David asks God to guard him and looks forward to satisfaction in God's presence.",
+  "Psalm 18 is a lengthy song of thanksgiving for God's deliverance. David celebrates the Lord as his rock, fortress, strength, and rescuer.",
+  "Psalm 19 celebrates God's revelation through creation and his Word. It concludes with a personal prayer for purity in both speech and thought.",
+  "Psalm 20 is a communal prayer for the king before battle. It contrasts reliance on military strength with confidence in the name of the Lord.",
+  "Psalm 21 thanks God for giving strength and victory to the king. It celebrates God's faithfulness and anticipates the defeat of evil.",
+  "Psalm 22 begins with a cry of abandonment and intense suffering. It gradually moves toward confidence, public praise, and hope for future generations.",
+  "Psalm 23 portrays the Lord as a caring shepherd. He provides, guides, restores, and remains present even through life's darkest valleys.",
+  "Psalm 24 celebrates the Lord as Creator and King of glory. It calls those who approach him to lives of purity and wholehearted devotion.",
+  "Psalm 25 is a prayer for guidance, forgiveness, and protection. David asks God to teach him his ways while remembering his mercy and steadfast love.",
+  "Psalm 26 is David's appeal for vindication and integrity. He expresses his desire to walk faithfully and worship in God's presence.",
+  "Psalm 27 declares confidence in God despite danger and opposition. David's deepest desire is to dwell in the Lord's presence and seek his face.",
+  "Psalm 28 begins with an urgent plea for help and justice. It ends in thanksgiving as David recognizes the Lord as his strength and shield.",
+  "Psalm 29 describes the powerful voice of the Lord through the imagery of a thunderstorm. It calls us to worship God's majesty and receive his peace.",
+  "Psalm 30 celebrates God's deliverance from danger and sorrow. It reminds us that weeping may endure for a night, but joy comes in the morning.",
+  "Psalm 31 is a prayer of trust amid distress, rejection, and danger. David entrusts his life and future into God's faithful hands.",
+  "Psalm 32 celebrates the relief and joy of forgiven sin. It encourages honest confession rather than hiding guilt and resisting God's instruction.",
+  "Psalm 33 calls God's people to praise him for his trustworthy Word and sovereign power. It encourages hope in his steadfast love rather than human strength.",
+  "Psalm 34 is David's testimony of God's deliverance. It invites others to taste and see God's goodness and to seek him in times of trouble.",
+  "Psalm 35 asks God to defend David against unjust enemies and false accusations. It is an honest prayer for justice from someone deeply wronged.",
+  "Psalm 36 contrasts human wickedness with the immeasurable goodness of God. It celebrates his steadfast love, faithfulness, righteousness, and life-giving presence.",
+  "Psalm 37 encourages patience when wicked people appear to prosper. It repeatedly calls us to trust the Lord, do good, and wait for his justice.",
+  "Psalm 38 is a painful confession of sin and suffering. David acknowledges his guilt, weakness, and isolation while pleading for God's help.",
+  "Psalm 39 reflects on the brevity and fragility of human life. It asks God for wisdom and places hope in him rather than temporary things.",
+  "Psalm 40 remembers God's rescue after a season of patient waiting. David responds with praise and a renewed desire to obey God's will.",
+  "Psalm 41 celebrates God's care for the weak and vulnerable. It also addresses illness, betrayal, and the hope of being upheld by God.",
+  "Psalm 42 expresses intense spiritual longing through the image of a deer thirsting for water. The psalmist speaks honestly to his discouraged soul and urges it to hope in God.",
+  "Psalm 43 continues the longing for God's presence amid oppression and discouragement. It asks God to lead with his light and truth into renewed worship.",
+  "Psalm 44 recalls God's past victories while lamenting present defeat. The community struggles to understand its suffering and urgently asks God to act.",
+  "Psalm 45 is a royal wedding song celebrating the beauty and dignity of the king and bride. Its imagery also points toward the glory of righteous kingship.",
+  "Psalm 46 declares God our refuge and strength amid chaos and upheaval. It invites us to be still and recognize his sovereign rule over the nations.",
+  "Psalm 47 calls all peoples to celebrate God as King over the entire earth. It is a joyful declaration of his universal reign.",
+  "Psalm 48 celebrates God's presence and protection among his people. It invites one generation to tell the next about his enduring faithfulness.",
+  "Psalm 49 reflects on wealth, death, and the limits of human security. It reminds us that riches cannot redeem a life, but God alone provides lasting hope.",
+  "Psalm 50 portrays God calling his people to account for empty religious practices. He desires sincere thanksgiving, obedience, and genuine trust rather than mere outward ritual.",
+  "Psalm 51 is David's profound prayer of repentance after serious sin. He asks for mercy, cleansing, a renewed heart, and restored joy.",
+  "Psalm 52 confronts the arrogance and deception of the wicked. David contrasts their temporary power with the enduring steadfast love of God.",
+  "Psalm 53 describes the corruption of humanity apart from God. It points toward the need for divine salvation and restoration.",
+  "Psalm 54 is a brief prayer for help when threatened and betrayed. David trusts God as his upholder and responds with thanksgiving.",
+  "Psalm 55 describes the pain of betrayal by someone once close. David pours out his anguish and encourages casting our burdens on the Lord.",
+  "Psalm 56 is a prayer for trust when fear threatens to overwhelm. David reminds himself that God knows his suffering and that human threats are limited.",
+  "Psalm 57 was written amid danger and the need for refuge. David finds shelter beneath God's wings and resolves to praise him even before circumstances change.",
+  "Psalm 58 calls for God's judgment against corrupt rulers and unjust authorities. It expresses confidence that evil will not ultimately escape divine justice.",
+  "Psalm 59 asks God for protection from violent enemies. David repeatedly describes the Lord as his fortress and steadfast refuge.",
+  "Psalm 60 reflects on national defeat and the need for restoration. It acknowledges that victory ultimately depends on God's help.",
+  "Psalm 61 begins with a cry from an overwhelmed heart. David asks to be led to the rock higher than himself and finds refuge in God's presence.",
+  "Psalm 62 emphasizes resting quietly in God alone. It warns against placing ultimate confidence in people, power, or wealth.",
+  "Psalm 63 expresses deep longing for God in a dry and weary land. David finds greater satisfaction in God's steadfast love than in life's comforts.",
+  "Psalm 64 asks for protection from hidden schemes and malicious speech. It anticipates God's justice and the joy of those who trust him.",
+  "Psalm 65 celebrates God's forgiveness, answered prayer, and generous provision. It portrays creation itself overflowing with evidence of his goodness.",
+  "Psalm 66 calls all the earth to praise God's mighty works. It remembers testing and deliverance and gives thanks for answered prayer.",
+  "Psalm 67 asks God to bless his people so that all nations may know his ways. It connects personal blessing with God's wider mission in the world.",
+  "Psalm 68 celebrates God's triumphant power and his care for the vulnerable. He is described as a father to the fatherless and defender of widows.",
+  "Psalm 69 is an intense cry from someone overwhelmed by suffering and opposition. It moves between anguish, appeals for justice, and hope in God's salvation.",
+  "Psalm 70 is a short, urgent prayer for rescue. It gives simple words for moments when help is needed immediately.",
+  "Psalm 71 expresses lifelong dependence on God, especially in old age. The psalmist asks to remain faithful and continue declaring God's works to future generations.",
+  "Psalm 72 is a prayer for a king who rules with righteousness and compassion. It longs for justice for the poor and blessing for all nations.",
+  "Psalm 73 wrestles with envy when wicked people seem prosperous. A change in perspective comes through worship and remembering that God himself is our lasting portion.",
+  "Psalm 74 laments the destruction of God's sanctuary and the suffering of his people. It appeals to God's covenant and asks him to remember and act.",
+  "Psalm 75 praises God as the righteous judge of all the earth. It reminds us that promotion and judgment ultimately belong to him.",
+  "Psalm 76 celebrates God's overwhelming power against human opposition. It calls the nations to recognize and revere his authority.",
+  "Psalm 77 describes a troubled soul struggling to find comfort. The turning point comes through remembering God's mighty acts and faithfulness in the past.",
+  "Psalm 78 recounts Israel's history of repeated failure and God's enduring mercy. It urges each generation to remember his works and teach them to their children.",
+  "Psalm 79 mourns the destruction of Jerusalem and the suffering of God's people. It asks for mercy, forgiveness, and the restoration of God's honour.",
+  "Psalm 80 repeatedly pleads, 'Restore us, O God.' It pictures Israel as a damaged vine and asks God to renew his people.",
+  "Psalm 81 calls God's people to joyful worship and attentive obedience. God reminds them of his deliverance and laments their refusal to listen.",
+  "Psalm 82 portrays God confronting unjust rulers who fail to defend the weak. It calls for justice for the poor, fatherless, and oppressed.",
+  "Psalm 83 asks God to intervene against nations threatening his people. It expresses the desire that even enemies would recognize the Lord's supremacy.",
+  "Psalm 84 celebrates the beauty of dwelling near God. The psalmist longs for his presence and declares that one day with him is better than a thousand elsewhere.",
+  "Psalm 85 remembers God's past forgiveness and asks for renewed restoration. It anticipates a future where steadfast love, faithfulness, righteousness, and peace meet.",
+  "Psalm 86 is a humble prayer for mercy, guidance, and protection. David asks God to teach him his way and unite his heart in reverence.",
+  "Psalm 87 celebrates Zion as the city of God. It looks forward to people from many nations being counted among those who belong to him.",
+  "Psalm 88 is one of Scripture's darkest laments. The psalmist brings relentless suffering and isolation before God without receiving an easy resolution.",
+  "Psalm 89 celebrates God's covenant promises to David while wrestling with apparent defeat. It holds divine faithfulness and painful circumstances in tension.",
+  "Psalm 90 reflects on God's eternity and humanity's brief lifespan. Moses asks God to teach us to number our days and establish the work of our hands.",
+  "Psalm 91 describes the security of dwelling in the shelter of the Most High. It encourages trust in God's protection amid danger and uncertainty.",
+  "Psalm 92 is a song of thanksgiving for God's steadfast love and faithfulness. It contrasts the temporary success of the wicked with the flourishing of the righteous.",
+  "Psalm 93 proclaims the Lord's majestic reign over creation. Even the most powerful forces are subject to his eternal authority.",
+  "Psalm 94 appeals to God for justice against oppression. It also celebrates the comfort and support he gives when anxious thoughts multiply.",
+  "Psalm 95 invites joyful worship of God as Creator and Shepherd. It also warns against hardening our hearts when we hear his voice.",
+  "Psalm 96 calls all nations to sing a new song to the Lord. It celebrates his glory, sovereignty, and coming righteous judgment.",
+  "Psalm 97 rejoices in God's reign over the earth. It calls those who love him to reject evil and celebrate his righteousness.",
+  "Psalm 98 celebrates God's salvation and faithfulness. It imagines all creation joining in praise as the Lord comes to judge the earth rightly.",
+  "Psalm 99 declares that the Lord reigns in holiness and justice. It remembers how he answered his servants and calls his people to worship.",
+  "Psalm 100 is a joyful invitation to serve the Lord with gladness. It celebrates his goodness, steadfast love, and enduring faithfulness.",
+  "Psalm 101 expresses a king's commitment to integrity in personal life and leadership. It emphasizes faithfulness, honesty, and refusing to tolerate wickedness.",
+  "Psalm 102 is the prayer of someone afflicted and overwhelmed. It contrasts human frailty with God's eternal nature and hope for restoration.",
+  "Psalm 103 calls the soul to remember all God's benefits. It celebrates forgiveness, healing, compassion, and his fatherly mercy toward those who fear him.",
+  "Psalm 104 praises God as the Creator and Sustainer of all living things. It marvels at the wisdom, beauty, and dependence of creation.",
+  "Psalm 105 recounts God's covenant faithfulness throughout Israel's history. It encourages remembering his promises, mighty acts, and care for his people.",
+  "Psalm 106 confesses Israel's repeated disobedience while celebrating God's mercy. It reminds us that his steadfast love endures despite human failure.",
+  "Psalm 107 gives thanks for God's rescue in many different kinds of trouble. It repeatedly shows people crying to the Lord and being delivered.",
+  "Psalm 108 combines confident praise with a request for help. David trusts God's steadfast love while acknowledging dependence on him for victory.",
+  "Psalm 109 is a painful appeal for justice amid cruel accusations and betrayal. It brings intense anger and distress before God rather than hiding them.",
+  "Psalm 110 portrays a divinely appointed king and priest. It points toward a ruler whose authority and priesthood endure.",
+  "Psalm 111 praises God's wonderful works, righteousness, and covenant faithfulness. It teaches that reverence for the Lord is the beginning of wisdom.",
+  "Psalm 112 describes the character and blessings of those who fear the Lord. Their lives are marked by generosity, justice, steadiness, and trust.",
+  "Psalm 113 praises God's greatness and his care for the lowly. Though exalted above all nations, he stoops to lift the poor and needy.",
+  "Psalm 114 recalls the Exodus through vivid images of creation responding to God's presence. It celebrates his power to deliver and provide.",
+  "Psalm 115 declares that glory belongs to God rather than humanity. It contrasts lifeless idols with the living Lord who helps and blesses his people.",
+  "Psalm 116 is a personal thanksgiving for deliverance from death and distress. The psalmist responds with love, gratitude, and renewed devotion.",
+  "Psalm 117 is the shortest Psalm, inviting all nations to praise the Lord. Its simple message celebrates God's great steadfast love and enduring faithfulness.",
+  "Psalm 118 gives thanks for God's steadfast love and deliverance. It calls us to take refuge in the Lord and rejoice in the day he has made.",
+  "Psalm 119 is an extended meditation on God's Word. Through prayers of delight, struggle, and longing, it celebrates Scripture as a guide for faithful living.",
+  "Psalm 120 is a cry for deliverance from deceitful speech and hostility. The psalmist longs for peace while living among those who seek conflict.",
+  "Psalm 121 looks to the Lord as the source of help. It celebrates the watchful care of the Creator who neither slumbers nor sleeps.",
+  "Psalm 122 expresses joy in going to worship in Jerusalem. It calls God's people to pray for the peace and well-being of the city.",
+  "Psalm 123 pictures God's servants looking to him for mercy. It is a brief prayer for relief from contempt and humiliation.",
+  "Psalm 124 celebrates God's rescue when enemies threatened to overwhelm his people. It reminds us that without the Lord's help, they would have been lost.",
+  "Psalm 125 compares those who trust the Lord to Mount Zion, secure and enduring. It emphasizes God's surrounding protection and the hope of peace.",
+  "Psalm 126 remembers the joy of restoration after captivity. It asks God to renew his people's fortunes and promises hope to those who sow in tears.",
+  "Psalm 127 teaches that human labour is empty without God's blessing. It applies this truth to building, protecting, working, and raising children.",
+  "Psalm 128 celebrates the blessings of fearing the Lord. It pictures faithful work, family life, and peace as gifts from God.",
+  "Psalm 129 remembers repeated oppression and suffering. Despite hardship, God's people testify that their enemies have not prevailed.",
+  "Psalm 130 cries to God from the depths of distress and guilt. It finds hope in divine forgiveness and waits expectantly for redemption.",
+  "Psalm 131 describes a humble, quiet soul resting in God. It encourages surrendering pride and anxieties beyond our control.",
+  "Psalm 132 remembers David's desire to establish a dwelling place for God. It celebrates God's covenant promises and his choice of Zion.",
+  "Psalm 133 celebrates the goodness and beauty of unity among God's people. It compares harmony to precious oil and life-giving dew.",
+  "Psalm 134 is a brief invitation to bless the Lord in worship. It concludes with a blessing from the Creator of heaven and earth.",
+  "Psalm 135 calls God's servants to praise him for his greatness and mighty works. It contrasts the living Lord with powerless idols.",
+  "Psalm 136 recounts God's acts in creation, redemption, and provision. Every line returns to the central truth that his steadfast love endures forever.",
+  "Psalm 137 expresses the grief of exile and longing for Jerusalem. It also contains a difficult cry for vengeance born from profound suffering.",
+  "Psalm 138 thanks God for answering prayer and showing steadfast love. David trusts that the Lord will fulfil his purposes even amid trouble.",
+  "Psalm 139 marvels that God knows us completely and is present everywhere. It ends with an invitation for God to search our hearts and lead us rightly.",
+  "Psalm 140 asks for rescue from violent and deceitful people. David trusts that God will uphold justice for the afflicted and needy.",
+  "Psalm 141 asks God to guard the psalmist's mouth and heart. It seeks protection from temptation and welcomes righteous correction.",
+  "Psalm 142 is a desperate prayer from someone feeling trapped and alone. The psalmist pours out his complaint and declares God his refuge.",
+  "Psalm 143 seeks mercy, deliverance, and guidance amid distress. David asks God to teach him his will and lead him on level ground.",
+  "Psalm 144 praises God as strength, protector, and deliverer. It acknowledges human frailty and asks for blessing and security for God's people.",
+  "Psalm 145 celebrates God's greatness, goodness, and compassion. It invites every generation to declare his mighty works and faithful care.",
+  "Psalm 146 warns against placing ultimate trust in human leaders. It praises the Lord who upholds justice, feeds the hungry, and cares for the vulnerable.",
+  "Psalm 147 praises God for restoring Jerusalem and healing the brokenhearted. It celebrates his power over creation and his personal care for his people.",
+  "Psalm 148 summons heaven, earth, animals, rulers, and people to praise God. All creation is invited to honour its Maker.",
+  "Psalm 149 calls God's people to joyful praise and celebration. It also portrays God's ultimate vindication of his people and judgment of evil.",
+  "Psalm 150 is the Psalter's grand finale of praise. It calls for worship with every instrument and invites everything that has breath to praise the Lord."
 ];
 
+const dayInput = document.getElementById("day");
+const versionSelect = document.getElementById("version");
+const cards = document.getElementById("cards");
+const intro = document.getElementById("intro");
+
 function render() {
-  const day = Number(document.getElementById("day").value);
-  const cards = document.getElementById("cards");
-  const intro = document.getElementById("intro");
+  const day = Number(dayInput.value);
+  cards.replaceChildren();
 
-  cards.innerHTML = "";
-
-  if (day < 1 || day > 31 || !Number.isInteger(day)) {
+  if (!Number.isInteger(day) || day < 1 || day > 31) {
     intro.textContent = "Choose a day from 1 to 31.";
     return;
   }
 
   const psalms = day === 31
     ? [119]
-    : [day, day+30, day+60, day+90, day+120];
+    : [day, day + 30, day + 60, day + 90, day + 120];
 
   intro.textContent = day === 31
     ? "On the 31st, pray through Psalm 119."
     : "Scan these five Psalms and choose one to pray through.";
 
-  const version = document.getElementById("version").value;
+  const version = versionSelect.value;
 
   psalms.forEach(n => {
     const card = document.createElement("a");
     card.className = "card";
-
-    card.href =
-      "https://www.bible.com/bible/" +
-      version + "/PSA." + n;
-
+    card.href = "https://www.bible.com/bible/" + version + "/PSA." + n;
     card.target = "_blank";
     card.rel = "noopener noreferrer";
 
@@ -328,7 +331,7 @@ function render() {
 
     const summary = document.createElement("div");
     summary.className = "summary";
-    summary.textContent = summaries[n-1];
+    summary.textContent = summaries[n - 1];
 
     const read = document.createElement("div");
     read.className = "read";
@@ -339,39 +342,30 @@ function render() {
   });
 }
 
-function changeVersion() {
-  const version = document.getElementById("version").value;
-
-  try {
-    localStorage.setItem("bibleVersion", version);
-  } catch (e) {
-    // Continue if browser storage is unavailable.
-  }
-
-  render();
-}
-
 function today() {
-  document.getElementById("day").value =
-    new Date().getDate();
+  dayInput.value = new Date().getDate();
   render();
 }
 
-document.getElementById("day").addEventListener("input", render);
-
-// Restore the preferred translation, defaulting to ESV.
-try {
-  const savedVersion = localStorage.getItem("bibleVersion");
-
-  if (["59", "1", "114", "1171"].includes(savedVersion)) {
-    document.getElementById("version").value = savedVersion;
-  }
-} catch (e) {
-  // ESV remains the default.
+function changeVersion() {
+  try {
+    localStorage.setItem("bibleVersion", versionSelect.value);
+  } catch (e) {}
+  render();
 }
+
+document.getElementById("todayButton").addEventListener("click", today);
+dayInput.addEventListener("input", render);
+versionSelect.addEventListener("change", changeVersion);
+
+try {
+  const saved = localStorage.getItem("bibleVersion");
+  if (["59", "1", "114", "1171"].includes(saved)) {
+    versionSelect.value = saved;
+  }
+} catch (e) {}
 
 today();
-
 </script>
 </body>
 </html>
