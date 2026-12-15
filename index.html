@@ -28,17 +28,30 @@ h1 {
   letter-spacing: 2px;
 }
 .controls {
-  margin: 25px 0;
+  margin: 20px 0;
   font: 14px Arial;
+}
+input, select {
+  padding: 9px;
+  margin: 0 10px;
+  border: 1px solid #c8c0b2;
+  border-radius: 6px;
+  background: white;
+  color: #30352e;
+  font-size: 14px;
 }
 input {
   width: 55px;
-  padding: 8px;
-  margin: 0 10px;
+}
+select {
+  min-width: 100px;
 }
 button {
   padding: 9px 15px;
   cursor: pointer;
+  border: 1px solid #c8c0b2;
+  border-radius: 6px;
+  background: white;
 }
 .card {
   display: block;
@@ -92,6 +105,16 @@ button {
   Day of month:
   <input id="day" type="number" min="1" max="31">
   <button onclick="today()">Today</button>
+</div>
+
+<div class="controls">
+  Bible version:
+  <select id="version" onchange="changeVersion()">
+    <option value="59">ESV</option>
+    <option value="1">KJV</option>
+    <option value="114">NKJV</option>
+    <option value="1171">MEV</option>
+  </select>
 </div>
 
 <p id="intro" class="small"></p>
@@ -286,10 +309,16 @@ function render() {
     ? "On the 31st, pray through Psalm 119."
     : "Scan these five Psalms and choose one to pray through.";
 
+  const version = document.getElementById("version").value;
+
   psalms.forEach(n => {
     const card = document.createElement("a");
     card.className = "card";
-    card.href = "https://www.bible.com/bible/59/PSA." + n + ".ESV";
+
+    card.href =
+      "https://www.bible.com/bible/" +
+      version + "/PSA." + n;
+
     card.target = "_blank";
     card.rel = "noopener noreferrer";
 
@@ -303,11 +332,23 @@ function render() {
 
     const read = document.createElement("div");
     read.className = "read";
-    read.textContent = "Read in ESV ↗";
+    read.textContent = "Read in YouVersion ↗";
 
     card.append(number, summary, read);
     cards.append(card);
   });
+}
+
+function changeVersion() {
+  const version = document.getElementById("version").value;
+
+  try {
+    localStorage.setItem("bibleVersion", version);
+  } catch (e) {
+    // Continue if browser storage is unavailable.
+  }
+
+  render();
 }
 
 function today() {
@@ -317,6 +358,17 @@ function today() {
 }
 
 document.getElementById("day").addEventListener("input", render);
+
+// Restore the preferred translation, defaulting to ESV.
+try {
+  const savedVersion = localStorage.getItem("bibleVersion");
+
+  if (["59", "1", "114", "1171"].includes(savedVersion)) {
+    document.getElementById("version").value = savedVersion;
+  }
+} catch (e) {
+  // ESV remains the default.
+}
 
 today();
 
